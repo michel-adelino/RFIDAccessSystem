@@ -1,7 +1,6 @@
 # RFID Tag System for Access Control with Online Reservations
 
 The project consists on the design of a cheap and fully customizable RFID tag system that together with Booked (a paid online reservation system), grants users access to machine shop equipment. The project is developed with Python, and is mainly targeted to those who want to have a better control over equipment and bigger spaces, such as an inventory tracking system, or control access to buildings, rooms, and computer labs. However, with some slight modifications, it may be transformed for personal use, such as using it to lock/unlock belongings or bedroom doors.
-The project was made in collaboration with the Department of Mechanical Engineering at the University of British Columbia.
 
 There are three main components to the project, with the addition of an optional component which helps reduce administrative time and optimizes fluidity. The former three will be described generally in this document, while the latter can be found [here](Automatization). Almost each script you observe in this repository, has an associated documentation file with detailed explanations. For the first part of the project, the project manager will have to register an account in the paid reservation system "Booked Scheduler", list the resources, and hours of operation in which the users can reserve equipment. The resources are the machines or rooms that the users will have access to once everything has been set up. Second, each user will have to create an account , and each user will be given a unique RFID tag which will be linked to their Booked account. Finally, each resource will have a Raspberry Pi controller with an RFID reader, that will read the student's tag, communicate with Booked, and authenticate the user.
 
@@ -56,7 +55,11 @@ To control access to the resources, we use a relay which will turn on the resour
 | GND |  Any ground |
 | IN | 15 |
 
-For a diagram of the connections click [here](CircuitDiagram.png).
+For diagrams of the connections and setup, see the images below:
+
+![Circuit Diagram](CircuitDiagram.png)
+![Relay Diagram](DiagramRelay.png)
+![GPIO Pin Layout](GPIOPinLayout.png)
 
 ### User SQL Table
 The project administrator will require a computer or a cloud server that has to be constantly running, where all the information about the users will be stored. It must be constantly running since we will be accessing the user information stored in the database through the Raspberry Pis attached to each resource. The least processes we have running in this computer, the more efficient the project will be, therefore we recommend using a cloud server fully dedicated to the project.
@@ -85,15 +88,9 @@ For every file in the following list, the reader should input their correspondin
 3. Automatization README (*optional*)
 4. Automatization/UpdateBooked.py (*optional*)
 
-## Authors
-**Ricardo Rivera**
-
 ## License
 This code and figures are licensed under the GNU Lesser General Public License 3.0 - see the [LICENSE.md](LICENSE.md) file for details.
 
 ## Acknowledgments
-* The University of British Columbia, Department of Mechanical Engineering
-* Bernhard Nimmervoll
-* Markus Fengler
-* Nick Korbel
-* Mario Gomez
+* Nick Korbel (Booked Scheduler)
+* Mario Gomez (MFRC522-python library)
